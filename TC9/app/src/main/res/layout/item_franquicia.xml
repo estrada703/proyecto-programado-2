@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/alto_minimo_toque"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/espacio"
+    android:paddingBottom="@dimen/espacio">
+
+    <TextView
+        android:id="@+id/tvNombreFranquicia"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/texto"
+        android:textSize="@dimen/texto_normal" />
+
+    <TextView
+        android:id="@+id/tvDatoFranquicia"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/dorado"
+        android:textSize="@dimen/texto_pequeno" />
+</LinearLayout>

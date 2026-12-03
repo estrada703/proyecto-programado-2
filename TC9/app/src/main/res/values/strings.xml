@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Monkey Store TC9</string>
+    <string name="marca">The Monkey Store</string>
+    <string name="descripcion_logo">Logotipo de The Monkey Store</string>
+
+    <!-- TC9: catálogo 1 desde la Web API -->
+    <string name="api_base_url">http://10.0.2.2:5080/</string>
+    <string name="ruta_catalogo">api/franquicias</string>
+    <string name="titulo_catalogo">Catálogo de franquicias</string>
+    <string name="detalle_catalogo">Catálogo 1 de The Monkey Store, leído de la Web API del PP1.</string>
+    <string name="boton_cargar_catalogo">Cargar catálogo</string>
+    <string name="boton_ir_catalogo">Ver catálogo de franquicias</string>
+    <string name="error_catalogo">No se pudo cargar el catálogo</string>
+    <string name="catalogo_vacio">El catálogo no tiene franquicias.</string>
+    <string name="catalogo_conteo">%1$d franquicias</string>
+    <string name="franquicia_detalle">%1$s · %2$d productos</string>
+
+    <!-- Ingreso -->
+    <string name="subtitulo_ingreso">Panel del administrador</string>
+    <string name="titulo_ingreso">Bienvenido de nuevo</string>
+    <string name="detalle_ingreso">Ingrese con su cuenta de administrador para revisar los pedidos de la tienda.</string>
+    <string name="hint_correo">Correo electrónico</string>
+    <string name="hint_clave">Contraseña</string>
+    <string name="hint_nombre">Nombre completo</string>
+    <string name="boton_ingresar">Ingresar</string>
+    <string name="boton_ir_registro">¿Primera vez aquí? Registre este dispositivo</string>
+    <string name="pie_seguridad">Conexión cifrada con AES-256-GCM</string>
+
+    <!-- Registro -->
+    <string name="titulo_registro">Registrar este dispositivo</string>
+    <string name="detalle_registro">Confirmaremos con The Monkey Store que usted es administrador con acceso móvil. Solo entonces se guarda en este teléfono.</string>
+    <string name="boton_registrar">Registrar dispositivo</string>
+    <string name="boton_volver">Volver al ingreso</string>
+
+    <!-- Navegación -->
+    <string name="menu_resumen">Resumen</string>
+    <string name="menu_listado">Pedidos</string>
+    <string name="menu_perfil">Perfil</string>
+    <string name="menu_inventario">Inventario</string>
+
+    <!-- Gestión de pedidos -->
+    <string name="seccion_gestion">Gestionar pedido</string>
+    <string name="gestion_sin_acciones">Este pedido ya no admite cambios de estado.</string>
+    <string name="accion_Pagado">Marcar como pagado</string>
+    <string name="accion_Enviado">Marcar como enviado</string>
+    <string name="accion_Entregado">Marcar como entregado</string>
+    <string name="accion_Cancelado">Cancelar pedido</string>
+    <string name="confirmar_titulo">¿Cambiar el pedido %1$s?</string>
+    <string name="confirmar_estado">Pasará a «%1$s». Afecta a todos los productos de este pedido.</string>
+    <string name="confirmar_cancelar">El pedido se cancelará y el stock de sus productos volverá al inventario. Esta acción no se puede deshacer.</string>
+    <string name="boton_confirmar">Confirmar</string>
+    <string name="boton_cancelar_dialogo">Volver</string>
+    <string name="msg_estado_ok">Pedido %1$s: %2$s</string>
+
+    <!-- Inventario -->
+    <string name="titulo_inventario">Inventario</string>
+    <string name="conteo_inventario">%1$d productos · %2$d con alerta</string>
+    <string name="hint_buscar_inventario">Buscar producto o franquicia</string>
+    <string name="vista_todos">Todos</string>
+    <string name="vista_bajo">Stock bajo</string>
+    <string name="vista_agotados">Agotados</string>
+    <string name="inventario_vacio">No hay productos que coincidan.</string>
+    <string name="stock_unidades">%1$d en stock</string>
+    <string name="stock_agotado">Agotado</string>
+    <string name="titulo_stock">Actualizar stock</string>
+    <string name="hint_stock">Unidades disponibles</string>
+    <string name="error_stock">Escriba un número entre 0 y 9999.</string>
+    <string name="descripcion_menos">Restar una unidad</string>
+    <string name="descripcion_mas">Sumar una unidad</string>
+    <string name="simbolo_menos">−</string>
+    <string name="simbolo_mas">+</string>
+    <string name="boton_guardar">Guardar</string>
+    <string name="msg_stock_ok">%1$s: %2$d en stock</string>
+
+    <!-- Resumen -->
+    <string name="saludo">Hola, %1$s</string>
+    <string name="subtitulo_resumen">Así va la tienda</string>
+    <string name="kpi_ingresos">Ingresos</string>
+    <string name="kpi_pedidos">Pedidos</string>
+    <string name="kpi_ticket">Ticket promedio</string>
+    <string name="kpi_articulos">Artículos vendidos</string>
+    <string name="seccion_franquicias">Ventas por franquicia</string>
+    <string name="seccion_mas_vendidos">Más vendidos</string>
+    <string name="seccion_estados">Pedidos por estado</string>
+    <string name="unidades">%1$d u.</string>
+    <string name="pedidos_cantidad">%1$d</string>
+    <string name="reservas_nota">%1$d en preventa</string>
+    <string name="sin_ventas">Aún no hay ventas para resumir.</string>
+    <string name="descripcion_grafico">Gráfico de ventas por franquicia</string>
+
+    <!-- Listado -->
+    <string name="titulo_listado">Productos vendidos</string>
+    <string name="conteo_listado">%1$d artículos · %2$s</string>
+    <string name="hint_buscar">Buscar carta, sobre o caja</string>
+    <string name="todas_las_franquicias">Todas</string>
+    <string name="etiqueta_franquicia">Franquicia</string>
+    <string name="lista_vacia">Aún no hay productos comprados ni reservados.</string>
+    <string name="sin_resultados">Ningún producto coincide con el filtro.</string>
+    <string name="banner_sin_conexion">Sin conexión · datos del %1$s</string>
+    <string name="seleccione_compra">Seleccione un producto para ver su detalle</string>
+    <string name="separador">" · "</string>
+
+    <!-- Detalle -->
+    <string name="titulo_detalle">Detalle</string>
+    <string name="etq_descripcion">Descripción</string>
+    <string name="etq_precio">Precio unitario</string>
+    <string name="etq_cantidad">Cantidad</string>
+    <string name="etq_fecha">Fecha</string>
+    <string name="etq_monto">Monto total</string>
+    <string name="etq_pedido">Pedido</string>
+    <string name="etq_cliente">Cliente</string>
+    <string name="etq_tipo">Tipo</string>
+    <string name="calculo_monto">%1$d × %2$s</string>
+    <string name="preventa">Preventa</string>
+    <string name="seccion_pedido">Datos del pedido</string>
+
+    <!-- Perfil -->
+    <string name="etq_nombre">Nombre</string>
+    <string name="etq_correo">Correo</string>
+    <string name="acceso_movil_ok">Acceso móvil habilitado</string>
+    <string name="seccion_seguridad">Seguridad y conexión</string>
+    <string name="etq_servidor">Servidor</string>
+    <string name="etq_cifrado">Cifrado</string>
+    <string name="valor_cifrado">AES-256-GCM</string>
+    <string name="etq_almacen">Credenciales locales</string>
+    <string name="valor_almacen">SQLite · PBKDF2 con sal</string>
+    <string name="etq_version">Versión</string>
+    <string name="boton_cerrar_sesion">Cerrar sesión</string>
+
+    <!-- Mensajes: validación -->
+    <string name="error_correo_vacio">Escriba su correo electrónico.</string>
+    <string name="error_correo_invalido">El correo no tiene un formato válido.</string>
+    <string name="error_clave_vacia">Escriba su contraseña.</string>
+    <string name="error_clave_corta">La contraseña debe tener al menos 6 caracteres.</string>
+    <string name="error_nombre_corto">Escriba su nombre (al menos 2 caracteres).</string>
+
+    <!-- Mensajes: ingreso / registro -->
+    <string name="msg_no_registrado">Este administrador no está registrado en este dispositivo. Regístrelo primero.</string>
+    <string name="msg_clave_local_incorrecta">La contraseña no coincide con la registrada en este dispositivo.</string>
+    <string name="msg_ya_registrado">Ese correo ya está registrado en este dispositivo.</string>
+    <string name="msg_registro_ok">Dispositivo registrado. Ya puede ingresar.</string>
+    <string name="msg_ingreso_ok">Bienvenido, %1$s.</string>
+    <string name="msg_error_bd">No se pudo guardar el administrador en el dispositivo. Intente de nuevo.</string>
+    <string name="msg_clave_cifrado_faltante">La clave de cifrado no está configurada. Revise local.properties.</string>
+    <string name="msg_error_cifrado">No se pudo proteger la información antes de enviarla.</string>
+
+    <!-- Mensajes: red / API -->
+    <string name="api_400">El servidor rechazó el mensaje por estar alterado o mal formado.</string>
+    <string name="api_401_credenciales">El correo o la contraseña no son válidos en The Monkey Store.</string>
+    <string name="api_404">Ese registro ya no existe en la tienda. Actualice la lista.</string>
+    <string name="api_409">Ese cambio de estado no está permitido para el pedido. Actualice la lista.</string>
+    <string name="api_403">Su usuario no tiene el acceso móvil habilitado. Pídalo a otro administrador.</string>
+    <string name="api_401_sesion">Su sesión venció. Ingrese de nuevo.</string>
+    <string name="api_red">No hay conexión con el servidor. Verifique que la API esté encendida y su red.</string>
+    <string name="api_tiempo">El servidor tardó demasiado en responder. Intente de nuevo.</string>
+    <string name="api_servidor">El servidor tuvo un problema. Intente más tarde.</string>
+    <string name="api_desconocido">Ocurrió un error inesperado. Intente de nuevo.</string>
+    <string name="api_respuesta_invalida">La respuesta del servidor no tiene el formato esperado.</string>
+</resources>

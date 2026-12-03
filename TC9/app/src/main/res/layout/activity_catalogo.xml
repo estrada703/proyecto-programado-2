@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo"
+    android:orientation="vertical"
+    android:padding="@dimen/margen_pantalla">
+
+    <TextView
+        style="@style/TextoTitulo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/titulo_catalogo" />
+
+    <TextView
+        style="@style/TextoSecundario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/detalle_catalogo" />
+
+    <Button
+        android:id="@+id/btnCargarCatalogo"
+        style="@style/BotonPrincipal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio"
+        android:text="@string/boton_cargar_catalogo" />
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/progreso"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_chico"
+        android:indeterminate="true"
+        android:visibility="invisible"
+        app:indicatorColor="@color/dorado"
+        app:trackColor="@color/fondo" />
+
+    <TextView
+        android:id="@+id/tvMensaje"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_chico"
+        android:textColor="@color/texto_secundario"
+        android:textSize="@dimen/texto_normal" />
+
+    <ListView
+        android:id="@+id/lvCatalogo"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/espacio_chico"
+        android:layout_weight="1"
+        android:divider="@color/borde"
+        android:dividerHeight="1dp" />
+</LinearLayout>

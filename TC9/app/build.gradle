@@ -1,0 +1,71 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+// Los secretos viven en local.properties (no se sube a GitHub) y se leen con BuildConfig.
+def localProps = new Properties()
+def localFile = rootProject.file('local.properties')
+if (localFile.exists()) {
+    localFile.withInputStream { localProps.load(it) }
+}
+
+android {
+    namespace 'cr.ac.monkeystore.movil'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'cr.ac.monkeystore.tc9'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+
+        buildConfigField 'String', 'API_BASE_URL',
+                "\"${localProps.getProperty('api.base.url', 'http://10.0.2.2:5080/')}\""
+        buildConfigField 'String', 'AES_KEY_BASE64',
+                "\"${localProps.getProperty('aes.key.base64', '')}\""
+    }
+
+    signingConfigs {
+        release {
+            if (localProps.getProperty('keystore.file')) {
+                storeFile file(localProps.getProperty('keystore.file'))
+                storePassword localProps.getProperty('keystore.password')
+                keyAlias localProps.getProperty('key.alias')
+                keyPassword localProps.getProperty('key.password')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (localProps.getProperty('keystore.file')) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+dependencies {
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.constraintlayout
+    implementation libs.recyclerview
+    implementation libs.fragment
+    implementation libs.volley
+    implementation libs.swiperefreshlayout
+
+    testImplementation libs.junit
+    testImplementation libs.json
+}

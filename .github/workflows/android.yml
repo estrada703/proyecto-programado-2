@@ -1,10 +1,10 @@
-name: Compilar APK y API
-on: [push, pull_request, workflow_dispatch]
+name: APK de produccion PP2
+on: [push]
+permissions:
+  contents: write
 jobs:
-  build:
+  apk:
     runs-on: ubuntu-latest
-    env:
-      TIENE_CLAVES: ${{ secrets.KEYSTORE_BASE64 != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -17,12 +17,7 @@ jobs:
         working-directory: Android
         run: ./gradlew testDebugUnitTest
 
-      - name: Compilar APK de depuracion
-        working-directory: Android
-        run: ./gradlew assembleDebug
-
-      - name: Preparar firma y claves (solo si existen los secretos)
-        if: env.TIENE_CLAVES == 'true'
+      - name: Preparar firma y claves
         run: |
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/sabortico.jks"
           {
@@ -35,24 +30,21 @@ jobs:
           } > Android/local.properties
 
       - name: Compilar APK de produccion firmado
-        if: env.TIENE_CLAVES == 'true'
         working-directory: Android
         run: ./gradlew assembleRelease
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: apk
-          path: |
-            Android/app/build/outputs/apk/debug/app-debug.apk
-            Android/app/build/outputs/apk/release/app-release.apk
+      - name: Verificar la firma
+        run: |
+          APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | sort -V | tail -1)
+          $APKSIGNER verify --print-certs Android/app/build/outputs/apk/release/app-release.apk | tee firma.txt
 
-  api:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: 10.0.x
-      - name: Compilar la Web API
-        working-directory: Web
-        run: dotnet build TheMonkeyStore.Movil.sln -c Release
+      - name: Guardar el APK en la rama
+        run: |
+          mkdir -p APK
+          cp Android/app/build/outputs/apk/release/app-release.apk APK/app-release.apk
+          cp firma.txt APK/firma.txt
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git add APK
+          git commit -m "APK de produccion firmado"
+          git push

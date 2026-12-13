@@ -1,0 +1,4 @@
+V2 Signer: certificate DN: CN=Gabriel Estrada, OU=Informatica, O=Proyecto Programado 2, C=CR
+V2 Signer: certificate SHA-256 digest: 9d4b3de3281ffa61216704b75b77b6be770f52e4153a5dc7038e0e162c7ac1cb
+V2 Signer: certificate SHA-1 digest: 2357d7abc3eb14aff7e8001b14d848e694325f29
+V2 Signer: certificate MD5 digest: e84edaee6432c8a5525294329ec50a98
